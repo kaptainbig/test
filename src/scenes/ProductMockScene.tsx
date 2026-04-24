@@ -5,6 +5,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { Logo } from "../components/Logo";
 import { theme } from "../components/theme";
 import { fadeOut } from "../components/animations";
 
@@ -165,18 +166,7 @@ const AppChrome: React.FC<{ frame: number }> = ({ frame }) => {
         borderBottom: `1px solid ${theme.border}`,
       }}
     >
-      <div
-        style={{
-          fontSize: 20,
-          fontWeight: 800,
-          color: theme.ink,
-          letterSpacing: -0.5,
-        }}
-      >
-        <span>Plan</span>
-        <span style={{ color: theme.brand }}>b</span>
-        <span>ase</span>
-      </div>
+      <Logo size={22} />
       <div style={{ fontSize: 16, color: theme.inkMuted, marginLeft: 4 }}>
         Collection
       </div>
