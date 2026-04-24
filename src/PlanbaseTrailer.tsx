@@ -5,33 +5,32 @@ import { FeaturesScene } from "./scenes/FeaturesScene";
 import { ProductMockScene } from "./scenes/ProductMockScene";
 import { BenefitsScene } from "./scenes/BenefitsScene";
 import { CallToAction } from "./scenes/CallToAction";
-import { BackgroundGrid } from "./components/BackgroundGrid";
+import { BlueprintBackdrop } from "./components/BlueprintBackdrop";
+import { fontFamily, theme } from "./components/theme";
 
 export const FPS = 30;
 export const DURATION_IN_FRAMES = 60 * FPS; // 60s
 
-// Scene timing (in frames, 30fps)
 const SCENES = {
-  intro: { from: 0, duration: 4 * FPS }, // 0-4s
-  problem: { from: 4 * FPS, duration: 6 * FPS }, // 4-10s
-  features: { from: 10 * FPS, duration: 14 * FPS }, // 10-24s
-  product: { from: 24 * FPS, duration: 14 * FPS }, // 24-38s
-  benefits: { from: 38 * FPS, duration: 12 * FPS }, // 38-50s
-  cta: { from: 50 * FPS, duration: 10 * FPS }, // 50-60s
+  intro: { from: 0, duration: 4 * FPS },
+  problem: { from: 4 * FPS, duration: 6 * FPS },
+  features: { from: 10 * FPS, duration: 14 * FPS },
+  product: { from: 24 * FPS, duration: 14 * FPS },
+  benefits: { from: 38 * FPS, duration: 12 * FPS },
+  cta: { from: 50 * FPS, duration: 10 * FPS },
 };
 
 export const PlanbaseTrailer: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        background:
-          "radial-gradient(ellipse at 50% 0%, #1a1f3a 0%, #0a0d1f 60%, #05070f 100%)",
-        fontFamily:
-          '-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif',
+        background: theme.bg,
+        fontFamily,
+        color: theme.ink,
         overflow: "hidden",
       }}
     >
-      <BackgroundGrid />
+      <BlueprintBackdrop />
 
       <Sequence from={SCENES.intro.from} durationInFrames={SCENES.intro.duration}>
         <IntroLogo />

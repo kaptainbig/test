@@ -17,21 +17,21 @@ export const CallToAction: React.FC = () => {
     fps,
     config: { damping: 12, mass: 0.9, stiffness: 130 },
   });
-  const logoScale = interpolate(logoProgress, [0, 1], [0.5, 1]);
+  const logoScale = interpolate(logoProgress, [0, 1], [0.7, 1]);
 
   const headlineProgress = spring({
     frame: frame - 10,
     fps,
     config: { damping: 16, mass: 0.8, stiffness: 110 },
   });
-  const headlineY = interpolate(headlineProgress, [0, 1], [40, 0]);
+  const headlineY = interpolate(headlineProgress, [0, 1], [36, 0]);
 
   const urlProgress = spring({
     frame: frame - 22,
     fps,
     config: { damping: 14, mass: 0.8, stiffness: 120 },
   });
-  const urlY = interpolate(urlProgress, [0, 1], [30, 0]);
+  const urlY = interpolate(urlProgress, [0, 1], [24, 0]);
 
   const buttonProgress = spring({
     frame: frame - 36,
@@ -39,8 +39,6 @@ export const CallToAction: React.FC = () => {
     config: { damping: 14, mass: 0.8, stiffness: 130 },
   });
   const buttonScale = interpolate(buttonProgress, [0, 1], [0.85, 1]);
-
-  // subtle pulse on the button
   const pulse = 1 + Math.sin(frame / 8) * 0.02;
 
   return (
@@ -55,8 +53,7 @@ export const CallToAction: React.FC = () => {
         style={{
           transform: `scale(${logoScale})`,
           opacity: logoProgress,
-          filter: `drop-shadow(0 20px 50px ${theme.brandDeep}88)`,
-          marginBottom: 50,
+          marginBottom: 56,
         }}
       >
         <Logo size={200} />
@@ -66,18 +63,18 @@ export const CallToAction: React.FC = () => {
         style={{
           opacity: headlineProgress,
           transform: `translateY(${headlineY}px)`,
-          fontSize: 112,
+          fontSize: 104,
           fontWeight: 800,
           color: theme.ink,
           letterSpacing: -3,
           textAlign: "center",
           lineHeight: 1,
-          marginBottom: 28,
+          marginBottom: 30,
         }}
       >
-        Start planning
+        Build your
         <br />
-        smarter.
+        <span style={{ color: theme.brand }}>portfolio.</span>
       </div>
 
       <div
@@ -98,17 +95,17 @@ export const CallToAction: React.FC = () => {
         style={{
           opacity: buttonProgress,
           transform: `scale(${buttonScale * pulse})`,
-          padding: "34px 64px",
+          padding: "30px 60px",
           borderRadius: 999,
-          background: `linear-gradient(135deg, ${theme.brandBright}, ${theme.brandDeep})`,
-          color: theme.ink,
-          fontSize: 44,
+          background: theme.brand,
+          color: "white",
+          fontSize: 42,
           fontWeight: 700,
           letterSpacing: 0.5,
-          boxShadow: `0 20px 50px ${theme.brandDeep}88, 0 0 60px ${theme.brandBright}44`,
+          boxShadow: `0 20px 45px ${theme.brand}55`,
         }}
       >
-        Try it free →
+        Sign Up Free →
       </div>
     </AbsoluteFill>
   );

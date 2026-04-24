@@ -9,9 +9,18 @@ import { theme } from "../components/theme";
 import { fadeOut } from "../components/animations";
 
 const benefits = [
-  { stat: "10x", label: "Faster planning" },
-  { stat: "0", label: "Missed deadlines" },
-  { stat: "1", label: "Source of truth" },
+  {
+    headline: "Stand out to clients.",
+    sub: "A portfolio site that looks like your practice.",
+  },
+  {
+    headline: "Get discovered.",
+    sub: "Architects around the world find your work.",
+  },
+  {
+    headline: "No more PDFs.",
+    sub: "Upload once, share anywhere.",
+  },
 ];
 
 export const BenefitsScene: React.FC = () => {
@@ -30,7 +39,7 @@ export const BenefitsScene: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        padding: "160px 70px",
+        padding: "150px 70px",
         opacity: sceneOpacity,
         justifyContent: "center",
       }}
@@ -45,8 +54,8 @@ export const BenefitsScene: React.FC = () => {
       >
         <div
           style={{
-            fontSize: 38,
-            color: theme.accent,
+            fontSize: 32,
+            color: theme.brand,
             fontWeight: 700,
             letterSpacing: 6,
             textTransform: "uppercase",
@@ -57,26 +66,20 @@ export const BenefitsScene: React.FC = () => {
         </div>
         <div
           style={{
-            fontSize: 96,
+            fontSize: 92,
             fontWeight: 800,
             color: theme.ink,
             letterSpacing: -3,
-            lineHeight: 1.05,
+            lineHeight: 1.02,
           }}
         >
-          Clarity,
+          Your work,
           <br />
-          on autopilot.
+          <span style={{ color: theme.brand }}>seen.</span>
         </div>
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 28,
-        }}
-      >
+      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         {benefits.map((b, i) => {
           const delay = 20 + i * 18;
           const p = spring({
@@ -85,54 +88,70 @@ export const BenefitsScene: React.FC = () => {
             config: { damping: 15, mass: 0.8, stiffness: 110 },
           });
           const x = interpolate(p, [0, 1], [60, 0]);
-          const numP = spring({
-            frame: frame - (delay + 8),
-            fps,
-            config: { damping: 12, mass: 0.7, stiffness: 130 },
-          });
 
           return (
             <div
-              key={b.label}
+              key={b.headline}
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 40,
-                padding: "38px 44px",
+                gap: 34,
+                padding: "32px 40px",
                 background: theme.surface,
                 border: `1px solid ${theme.border}`,
-                borderRadius: 32,
+                borderRadius: 28,
                 opacity: p,
                 transform: `translateX(${x}px)`,
-                backdropFilter: "blur(12px)",
+                boxShadow: "0 18px 40px rgba(26, 26, 26, 0.06)",
               }}
             >
               <div
                 style={{
-                  fontSize: 140,
-                  fontWeight: 800,
-                  letterSpacing: -6,
-                  background: `linear-gradient(135deg, ${theme.brandBright}, ${theme.accent})`,
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                  lineHeight: 1,
-                  minWidth: 200,
-                  transform: `scale(${numP})`,
-                  transformOrigin: "left center",
+                  width: 72,
+                  height: 72,
+                  borderRadius: 18,
+                  background: theme.brandSoft,
+                  color: theme.brand,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
                 }}
               >
-                {b.stat}
+                <svg width="34" height="34" viewBox="0 0 24 24">
+                  <path
+                    d="M5 12 L10 17 L19 7"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </div>
-              <div
-                style={{
-                  fontSize: 42,
-                  color: theme.ink,
-                  fontWeight: 700,
-                  letterSpacing: -1,
-                }}
-              >
-                {b.label}
+              <div>
+                <div
+                  style={{
+                    fontSize: 42,
+                    fontWeight: 800,
+                    color: theme.ink,
+                    letterSpacing: -1,
+                    lineHeight: 1.05,
+                  }}
+                >
+                  {b.headline}
+                </div>
+                <div
+                  style={{
+                    fontSize: 26,
+                    color: theme.inkMuted,
+                    fontWeight: 500,
+                    marginTop: 6,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  {b.sub}
+                </div>
               </div>
             </div>
           );

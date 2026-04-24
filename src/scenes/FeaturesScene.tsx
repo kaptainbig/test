@@ -12,54 +12,69 @@ type Feature = {
   title: string;
   desc: string;
   icon: React.ReactNode;
-  accent: string;
 };
 
+// Matches the live sidebar in the Planbase app: Discover, Portfolio, Orbi AI, Collection.
 const features: Feature[] = [
   {
-    title: "Plans",
-    desc: "Capture every project in one canvas.",
-    accent: theme.brandBright,
+    title: "Discover",
+    desc: "Find projects and inspiration from architects worldwide.",
     icon: (
-      <svg viewBox="0 0 40 40" width="54" height="54">
-        <rect x="6" y="6" width="28" height="28" rx="6" fill="none" stroke="currentColor" strokeWidth="3" />
-        <path d="M12 16 H28 M12 22 H24 M12 28 H20" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <svg viewBox="0 0 40 40" width="52" height="52">
+        <circle
+          cx="20"
+          cy="20"
+          r="14"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.6"
+        />
+        <path
+          d="M14 26 L19 21 L23 23 L27 14 L22 18 L18 16 Z"
+          fill="currentColor"
+        />
       </svg>
     ),
   },
   {
-    title: "Tasks",
-    desc: "Break goals into doable steps.",
-    accent: theme.accent,
+    title: "Portfolio",
+    desc: "Build a living portfolio that feels as considered as your work.",
     icon: (
-      <svg viewBox="0 0 40 40" width="54" height="54">
-        <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" strokeWidth="3" />
-        <path d="M13 20 L18 25 L28 15" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <svg viewBox="0 0 40 40" width="52" height="52">
+        <path
+          d="M6 13 Q6 10 9 10 H17 L20 13 H31 Q34 13 34 16 V30 Q34 33 31 33 H9 Q6 33 6 30 Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.6"
+          strokeLinejoin="round"
+        />
       </svg>
     ),
   },
   {
-    title: "Calendar",
-    desc: "See timing, not just to-dos.",
-    accent: theme.accentWarm,
+    title: "Orbi AI",
+    desc: "An AI that understands drawings — not just words.",
     icon: (
-      <svg viewBox="0 0 40 40" width="54" height="54">
-        <rect x="6" y="9" width="28" height="25" rx="4" fill="none" stroke="currentColor" strokeWidth="3" />
-        <path d="M6 17 H34 M14 6 V13 M26 6 V13" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <rect x="14" y="22" width="5" height="5" rx="1" fill="currentColor" />
+      <svg viewBox="0 0 40 40" width="52" height="52">
+        <path
+          d="M20 6 L22.6 15 L31.6 15 L24.4 20.6 L27 29.6 L20 24 L13 29.6 L15.6 20.6 L8.4 15 L17.4 15 Z"
+          fill="currentColor"
+        />
       </svg>
     ),
   },
   {
-    title: "Teams",
-    desc: "Align everyone in real time.",
-    accent: "#FF6FB5",
+    title: "Collection",
+    desc: "Save, group, and curate the work that inspires you.",
     icon: (
-      <svg viewBox="0 0 40 40" width="54" height="54">
-        <circle cx="14" cy="16" r="5" fill="none" stroke="currentColor" strokeWidth="3" />
-        <circle cx="26" cy="16" r="5" fill="none" stroke="currentColor" strokeWidth="3" />
-        <path d="M6 32 Q6 24 14 24 Q22 24 22 32" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <path d="M18 32 Q18 24 26 24 Q34 24 34 32" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <svg viewBox="0 0 40 40" width="52" height="52">
+        <path
+          d="M12 6 H28 Q30 6 30 8 V34 L20 27 L10 34 V8 Q10 6 12 6 Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.6"
+          strokeLinejoin="round"
+        />
       </svg>
     ),
   },
@@ -75,13 +90,12 @@ export const FeaturesScene: React.FC = () => {
     config: { damping: 16, mass: 0.8, stiffness: 120 },
   });
   const headY = interpolate(headProgress, [0, 1], [30, 0]);
-
   const sceneOpacity = fadeOut(frame, durationInFrames, 18);
 
   return (
     <AbsoluteFill
       style={{
-        padding: "120px 70px",
+        padding: "130px 70px",
         opacity: sceneOpacity,
       }}
     >
@@ -95,28 +109,28 @@ export const FeaturesScene: React.FC = () => {
       >
         <div
           style={{
-            fontSize: 38,
-            color: theme.brandBright,
+            fontSize: 32,
+            color: theme.brand,
             fontWeight: 700,
             letterSpacing: 6,
             textTransform: "uppercase",
             marginBottom: 18,
           }}
         >
-          One app
+          All in one place
         </div>
         <div
           style={{
-            fontSize: 96,
+            fontSize: 92,
             fontWeight: 800,
             color: theme.ink,
             letterSpacing: -3,
-            lineHeight: 1.05,
+            lineHeight: 1.02,
           }}
         >
-          Everything you
+          Everything
           <br />
-          need to plan.
+          architects need.
         </div>
       </div>
 
@@ -124,8 +138,8 @@ export const FeaturesScene: React.FC = () => {
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
-          gap: 28,
-          marginTop: 40,
+          gap: 26,
+          marginTop: 30,
         }}
       >
         {features.map((f, i) => {
@@ -136,39 +150,38 @@ export const FeaturesScene: React.FC = () => {
             config: { damping: 15, mass: 0.8, stiffness: 110 },
           });
           const translateY = interpolate(p, [0, 1], [50, 0]);
-          const scale = interpolate(p, [0, 1], [0.85, 1]);
+          const scale = interpolate(p, [0, 1], [0.9, 1]);
           return (
             <div
               key={f.title}
               style={{
                 background: theme.surface,
                 border: `1px solid ${theme.border}`,
-                borderRadius: 32,
-                padding: "44px 38px",
+                borderRadius: 28,
+                padding: "40px 34px",
                 opacity: p,
                 transform: `translateY(${translateY}px) scale(${scale})`,
-                backdropFilter: "blur(12px)",
+                boxShadow: "0 18px 40px rgba(26, 26, 26, 0.06)",
               }}
             >
               <div
                 style={{
-                  width: 92,
-                  height: 92,
-                  borderRadius: 22,
-                  background: `${f.accent}22`,
-                  color: f.accent,
+                  width: 84,
+                  height: 84,
+                  borderRadius: 20,
+                  background: theme.brandSoft,
+                  color: theme.brand,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  marginBottom: 28,
-                  border: `1px solid ${f.accent}55`,
+                  marginBottom: 26,
                 }}
               >
                 {f.icon}
               </div>
               <div
                 style={{
-                  fontSize: 52,
+                  fontSize: 48,
                   fontWeight: 800,
                   color: theme.ink,
                   letterSpacing: -1,
@@ -179,7 +192,7 @@ export const FeaturesScene: React.FC = () => {
               </div>
               <div
                 style={{
-                  fontSize: 28,
+                  fontSize: 26,
                   color: theme.inkMuted,
                   lineHeight: 1.35,
                   fontWeight: 500,

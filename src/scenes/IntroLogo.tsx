@@ -16,25 +16,16 @@ export const IntroLogo: React.FC = () => {
   const logoProgress = spring({
     frame,
     fps,
-    config: { damping: 12, mass: 0.9, stiffness: 120 },
+    config: { damping: 14, mass: 0.9, stiffness: 120 },
   });
-
-  const logoScale = interpolate(logoProgress, [0, 1], [0.6, 1]);
-  const logoRotate = interpolate(logoProgress, [0, 1], [-12, 0]);
-
-  const wordmarkProgress = spring({
-    frame: frame - 15,
-    fps,
-    config: { damping: 16, mass: 0.8, stiffness: 110 },
-  });
-  const wordmarkY = interpolate(wordmarkProgress, [0, 1], [40, 0]);
+  const logoScale = interpolate(logoProgress, [0, 1], [0.8, 1]);
 
   const taglineProgress = spring({
-    frame: frame - 32,
+    frame: frame - 18,
     fps,
     config: { damping: 16, mass: 0.8, stiffness: 110 },
   });
-  const taglineY = interpolate(taglineProgress, [0, 1], [20, 0]);
+  const taglineY = interpolate(taglineProgress, [0, 1], [28, 0]);
 
   const sceneOpacity = fadeOut(frame, durationInFrames, 18);
 
@@ -48,41 +39,30 @@ export const IntroLogo: React.FC = () => {
     >
       <div
         style={{
-          transform: `scale(${logoScale}) rotate(${logoRotate}deg)`,
+          transform: `scale(${logoScale})`,
           opacity: logoProgress,
-          filter: `drop-shadow(0 20px 40px ${theme.brandDeep}66)`,
         }}
       >
-        <Logo size={240} />
+        <Logo size={220} />
       </div>
 
       <div
         style={{
-          marginTop: 48,
-          fontSize: 140,
-          fontWeight: 800,
-          letterSpacing: -4,
-          color: theme.ink,
-          opacity: wordmarkProgress,
-          transform: `translateY(${wordmarkY}px)`,
-          lineHeight: 1,
-        }}
-      >
-        Planbase
-      </div>
-
-      <div
-        style={{
-          marginTop: 28,
-          fontSize: 36,
+          marginTop: 44,
+          fontSize: 40,
           fontWeight: 500,
           color: theme.inkMuted,
           opacity: taglineProgress,
           transform: `translateY(${taglineY}px)`,
-          letterSpacing: 1,
+          letterSpacing: 0.5,
+          textAlign: "center",
+          padding: "0 80px",
+          lineHeight: 1.25,
         }}
       >
-        Your plans, finally in one place.
+        For architects.
+        <br />
+        Built for portfolios.
       </div>
     </AbsoluteFill>
   );

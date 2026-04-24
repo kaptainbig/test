@@ -1,117 +1,179 @@
 import {
   AbsoluteFill,
   interpolate,
+  spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 import { theme } from "../components/theme";
-import { fadeOut, slideInUp } from "../components/animations";
+import { fadeOut } from "../components/animations";
 
-const CHAOS = [
-  { text: "Notes app", x: 8, y: 18, rot: -8, delay: 0 },
-  { text: "Sticky notes", x: 62, y: 10, rot: 6, delay: 6 },
-  { text: "15 tabs open", x: 55, y: 72, rot: -4, delay: 12 },
-  { text: "Another doc?", x: 6, y: 68, rot: 7, delay: 18 },
-  { text: "Where was it?", x: 30, y: 42, rot: -3, delay: 24 },
-  { text: "Lost in Slack", x: 60, y: 40, rot: 5, delay: 30 },
+// Stacks of imagined PDF project files — the "before Planbase" problem.
+const PDFS = [
+  { label: "Project_FINAL_v7.pdf", x: 6, y: 14, rot: -6, delay: 0 },
+  { label: "portfolio-2023.pdf", x: 58, y: 8, rot: 5, delay: 5 },
+  { label: "hotel-concept.zip", x: 62, y: 68, rot: -3, delay: 11 },
+  { label: "drawings_export.pdf", x: 4, y: 66, rot: 6, delay: 17 },
+  { label: "resume+work.pdf", x: 32, y: 38, rot: -2, delay: 22 },
 ];
 
 export const ProblemScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
-  const headlineStyle = slideInUp(frame, fps, 4, 40);
+  const headlineProgress = spring({
+    frame: frame - 4,
+    fps,
+    config: { damping: 16, mass: 0.8, stiffness: 110 },
+  });
+  const headlineY = interpolate(headlineProgress, [0, 1], [28, 0]);
   const sceneOpacity = fadeOut(frame, durationInFrames, 15);
 
   return (
     <AbsoluteFill style={{ opacity: sceneOpacity }}>
-      {/* Chaos of sticky notes */}
-      {CHAOS.map((item) => {
-        const p = slideInUp(frame, fps, item.delay, 30);
-        const wobble = Math.sin((frame - item.delay) / 10) * 2;
+      {PDFS.map((item) => {
+        const p = spring({
+          frame: frame - item.delay,
+          fps,
+          config: { damping: 14, mass: 0.7, stiffness: 120 },
+        });
+        const wobble = Math.sin((frame - item.delay) / 14) * 1.4;
         return (
           <div
-            key={item.text}
+            key={item.label}
             style={{
               position: "absolute",
               left: `${item.x}%`,
               top: `${item.y}%`,
               transform: `rotate(${item.rot + wobble}deg) translateY(${
-                60 * (1 - (p.opacity as number))
+                50 * (1 - p)
               }px)`,
-              opacity: (p.opacity as number) * 0.85,
-              background: "#FFE27A",
-              color: "#2A2512",
-              padding: "22px 30px",
-              borderRadius: 8,
-              fontSize: 30,
-              fontWeight: 600,
-              boxShadow: "0 12px 30px rgba(0,0,0,0.4)",
-              fontFamily: '"Caveat", "Bradley Hand", cursive',
+              opacity: p,
             }}
           >
-            {item.text}
+            <PdfCard label={item.label} />
           </div>
         );
       })}
 
-      {/* Headline */}
       <div
         style={{
           position: "absolute",
-          top: "40%",
+          top: "38%",
           left: 0,
           right: 0,
           textAlign: "center",
-          padding: "0 60px",
-          ...headlineStyle,
+          padding: "0 70px",
+          opacity: headlineProgress,
+          transform: `translateY(${headlineY}px)`,
         }}
       >
         <div
           style={{
-            fontSize: 84,
+            fontSize: 92,
             fontWeight: 800,
-            letterSpacing: -2,
+            letterSpacing: -3,
             color: theme.ink,
-            lineHeight: 1.05,
+            lineHeight: 1.02,
           }}
         >
-          Plans scattered
+          Your portfolio
           <br />
-          everywhere?
-        </div>
-        <div
-          style={{
-            marginTop: 28,
-            fontSize: 40,
-            color: theme.inkMuted,
-            fontWeight: 500,
-          }}
-        >
-          Sticky notes. Docs. Tabs. Chats.
+          deserves more
+          <br />
+          than a <span style={{ color: theme.brand }}>PDF</span>.
         </div>
       </div>
 
-      {/* Big red strike */}
-      {frame > 60 && (
+      {frame > 70 && (
         <div
           style={{
             position: "absolute",
-            left: "10%",
-            right: "10%",
-            top: "48%",
-            height: 10,
-            background: "linear-gradient(90deg, transparent, #FF5B8A, transparent)",
-            transform: `scaleX(${interpolate(frame - 60, [0, 18], [0, 1], {
+            left: "8%",
+            right: "8%",
+            top: "46%",
+            height: 8,
+            background: theme.brand,
+            borderRadius: 6,
+            transform: `scaleX(${interpolate(frame - 70, [0, 18], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
-            })}) rotate(-4deg)`,
+            })}) rotate(-3deg)`,
             transformOrigin: "left center",
-            borderRadius: 6,
-            boxShadow: "0 0 30px #FF5B8A",
+            boxShadow: `0 0 24px ${theme.brand}55`,
           }}
         />
       )}
     </AbsoluteFill>
   );
 };
+
+const PdfCard: React.FC<{ label: string }> = ({ label }) => {
+  return (
+    <div
+      style={{
+        width: 320,
+        background: theme.surface,
+        border: `1px solid ${theme.border}`,
+        borderRadius: 14,
+        padding: "22px 22px 20px",
+        boxShadow: "0 18px 36px rgba(0,0,0,0.12)",
+        display: "flex",
+        flexDirection: "column",
+        gap: 12,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 14,
+        }}
+      >
+        <div
+          style={{
+            width: 44,
+            height: 52,
+            borderRadius: 6,
+            background: theme.brandSoft,
+            color: theme.brand,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 16,
+            fontWeight: 800,
+            letterSpacing: 0.5,
+          }}
+        >
+          PDF
+        </div>
+        <div
+          style={{
+            fontSize: 22,
+            fontWeight: 600,
+            color: theme.ink,
+            overflow: "hidden",
+            whiteSpace: "nowrap",
+            textOverflow: "ellipsis",
+            flex: 1,
+          }}
+        >
+          {label}
+        </div>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        <div style={barStyle(100)} />
+        <div style={barStyle(85)} />
+        <div style={barStyle(92)} />
+        <div style={barStyle(70)} />
+      </div>
+    </div>
+  );
+};
+
+const barStyle = (widthPct: number): React.CSSProperties => ({
+  height: 6,
+  borderRadius: 4,
+  background: "rgba(26, 26, 26, 0.10)",
+  width: `${widthPct}%`,
+});
