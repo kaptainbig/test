@@ -48,7 +48,7 @@ export const IntroLogo: React.FC = () => {
 
       <div
         style={{
-          marginTop: 100,
+          marginTop: 60,
           fontSize: 40,
           fontWeight: 500,
           color: theme.inkMuted,
